@@ -1,2 +1,77 @@
-# Medical Equipment Donation Tracker for Rural Clinics
+# 🏥 Medical Equipment Donation Tracker
+
+A decentralized solution for tracking medical equipment donations to rural clinics using Stacks blockchain.
+
+## 🎯 Purpose
+
+This smart contract ensures transparency and accountability in the medical equipment donation supply chain by tracking equipment from donor to recipient using blockchain technology.
+
+## ✨ Features
+
+- 📦 Tokenized equipment records
+- 🔄 Milestone tracking (donation → transit → receipt)
+- 🔍 QR code verification system
+- 📊 Public tracking dashboard
+- ✅ Verifier authorization system
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Clarinet
+- Stacks wallet
+
+### Contract Functions
+
+1. `initialize-contract`: Set up initial verifier
+2. `add-verifier`: Add authorized verifiers
+3. `create-donation`: Register new equipment donation
+4. `update-status`: Update donation status and location
+5. `get-donation-details`: View donation information
+6. `get-donation-milestones`: Track donation progress
+7. `verify-qr-code`: Verify equipment authenticity
+
+## 📝 Usage Example
+
+```clarity
+;; Create a new donation
+(contract-call? .medical-equipment-donation-tracker create-donation "Ventilator" "SN123456" 'STNHKEPYEPJ8ET55ZZ0M5A34J0R3N5FM2CMMMAZ6)
+
+;; Update donation status
+(contract-call? .medical-equipment-donation-tracker update-status u1 "in-transit" "Transport Hub A")
+```
+
+## 🔐 Security
+
+- Admin-only functions for verifier management
+- Authorized verifier checks for status updates
+- Unique QR codes for each donation
+```
+
+Git commit message:
+```
+feat: Implement Medical Equipment Donation Tracker smart contract MVP
+```
+
+PR Title:
+```
+✨ Add Medical Equipment Donation Tracker Smart Contract
+```
+
+PR Description:
+```
+This PR implements the core Medical Equipment Donation Tracker smart contract with the following features:
+
+- Donation registration system
+- Status tracking with milestones
+- QR code verification
+- Authorized verifier management
+- Donation details lookup
+
+The implementation focuses on essential features for tracking medical equipment donations from donor to recipient, ensuring transparency and accountability throughout the process.
+
+Testing completed:
+- Contract deployment
+- Basic function execution
+- Authorization checks
 
