@@ -2,6 +2,7 @@
 (define-constant ERR-INVALID-STATUS (err u101))
 (define-constant ERR-INVALID-DONATION (err u102))
 (define-constant ERR-ALREADY-EXISTS (err u103))
+(define-constant ERR-INVALID-CONDITION-RATING (err u104))
 
 (define-data-var admin principal tx-sender)
 (define-map donations 
@@ -30,6 +31,20 @@
 
 (define-map authorized-verifiers principal bool)
 (define-data-var donation-counter uint u0)
+
+(define-map condition-assessments
+    { assessment-id: uint }
+    {
+        donation-id: uint,
+        assessor: principal,
+        condition-rating: uint,
+        condition-notes: (string-ascii 256),
+        assessment-stage: (string-ascii 20),
+        assessment-timestamp: uint
+    }
+)
+
+(define-data-var assessment-counter uint u0)
 
 (define-public (initialize-contract (verifier principal))
     (begin
@@ -117,5 +132,66 @@
 (define-read-only (verify-qr-code (donation-id uint) (qr-code (string-ascii 128)))
     (let ((donation (unwrap! (map-get? donations {donation-id: donation-id}) ERR-INVALID-DONATION)))
         (ok (is-eq (get qr-code donation) qr-code))
+    )
+)
+
+(define-public (record-condition-assessment (donation-id uint) (condition-rating uint) (condition-notes (string-ascii 256)) (assessment-stage (string-ascii 20)))
+    (let 
+        (
+            (assessment-id (+ (var-get assessment-counter) u1))
+            (donation (unwrap! (map-get? donations {donation-id: donation-id}) ERR-INVALID-DONATION))
+        )
+        (asserts! (default-to false (map-get? authorized-verifiers tx-sender)) ERR-NOT-AUTHORIZED)
+        (asserts! (and (>= condition-rating u1) (<= condition-rating u5)) ERR-INVALID-CONDITION-RATING)
+        (var-set assessment-counter assessment-id)
+        (map-set condition-assessments
+            {assessment-id: assessment-id}
+            {
+                donation-id: donation-id,
+                assessor: tx-sender,
+                condition-rating: condition-rating,
+                condition-notes: condition-notes,
+                assessment-stage: assessment-stage,
+                assessment-timestamp: stacks-block-height
+            }
+        )
+        (ok assessment-id)
+    )
+)
+
+(define-read-only (get-condition-assessment (assessment-id uint))
+    (map-get? condition-assessments {assessment-id: assessment-id})
+)
+
+(define-read-only (get-latest-condition-rating (donation-id uint))
+    (let 
+        (
+            (current-counter (var-get assessment-counter))
+        )
+        (fold get-latest-assessment-for-donation 
+            (list u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20)
+            {latest-rating: u0, latest-timestamp: u0, target-donation: donation-id, counter: current-counter}
+        )
+    )
+)
+
+(define-private (get-latest-assessment-for-donation (index uint) (acc {latest-rating: uint, latest-timestamp: uint, target-donation: uint, counter: uint}))
+    (let 
+        (
+            (assessment-id (- (get counter acc) (- index u1)))
+            (assessment (map-get? condition-assessments {assessment-id: assessment-id}))
+        )
+        (match assessment
+            assessment-data
+            (if (and 
+                    (is-eq (get donation-id assessment-data) (get target-donation acc))
+                    (> (get assessment-timestamp assessment-data) (get latest-timestamp acc)))
+                (merge acc {
+                    latest-rating: (get condition-rating assessment-data),
+                    latest-timestamp: (get assessment-timestamp assessment-data)
+                })
+                acc)
+            acc
+        )
     )
 )
