@@ -176,20 +176,41 @@
 )
 
 (define-private (get-latest-assessment-for-donation (index uint) (acc {latest-rating: uint, latest-timestamp: uint, target-donation: uint, counter: uint}))
-    (let 
+    (let
         (
             (assessment-id (- (get counter acc) (- index u1)))
             (assessment (map-get? condition-assessments {assessment-id: assessment-id}))
         )
         (match assessment
             assessment-data
-            (if (and 
+            (if (and
                     (is-eq (get donation-id assessment-data) (get target-donation acc))
                     (> (get assessment-timestamp assessment-data) (get latest-timestamp acc)))
                 (merge acc {
                     latest-rating: (get condition-rating assessment-data),
                     latest-timestamp: (get assessment-timestamp assessment-data)
                 })
+                acc)
+            acc
+        )
+    )
+)
+
+(define-read-only (get-donor-donations (donor principal))
+    (let ((current-counter (var-get donation-counter)))
+        (get donations (fold collect-donor-donation
+            (list u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20)
+            {donations: (list u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0), index: u0, donor: donor, counter: current-counter}
+        ))
+    )
+)
+
+(define-private (collect-donor-donation (donation-id uint) (acc {donations: (list 20 uint), index: uint, donor: principal, counter: uint}))
+    (let ((donation (map-get? donations {donation-id: donation-id})))
+        (match donation
+            donation-data
+            (if (and (is-eq (get donor donation-data) (get donor acc)) (< (get index acc) u20))
+                {donations: (unwrap-panic (replace-at? (get donations acc) (get index acc) donation-id)), index: (+ (get index acc) u1), donor: (get donor acc), counter: (get counter acc)}
                 acc)
             acc
         )
