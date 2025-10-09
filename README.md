@@ -75,3 +75,41 @@ Testing completed:
 - Basic function execution
 - Authorization checks
 
+## 🔄 New Feature: Donation Recall
+
+Empowers donors with the ability to withdraw their equipment donations prior to final receipt by the clinic. This feature introduces a `recall-donation` function that enables flexible donation management, allowing donors to adapt to changing circumstances while maintaining system integrity.
+
+### Updated Features
+
+- 📦 Tokenized equipment records
+- 🔄 Milestone tracking (donation → transit → receipt)
+- 🔍 QR code verification system
+- 📊 Public tracking dashboard
+- ✅ Verifier authorization system
+- 🔄 Donation recall system for donors
+
+### Updated Contract Functions
+
+1. `initialize-contract`: Set up initial verifier
+2. `add-verifier`: Add authorized verifiers
+3. `create-donation`: Register new equipment donation
+4. `update-status`: Update donation status and location
+5. `get-donation-details`: View donation information
+6. `get-donation-milestones`: Track donation progress
+7. `verify-qr-code`: Verify equipment authenticity
+8. `record-condition-assessment`: Record equipment condition
+9. `recall-donation`: Allow donors to recall donations before receipt
+
+### Updated Usage Example
+
+```clarity
+;; Create a new donation
+(contract-call? .medical-equipment-donation-tracker create-donation "Ventilator" "SN123456" 'STNHKEPYEPJ8ET55ZZ0M5A34J0R3N5FM2CMMMAZ6)
+
+;; Update donation status
+(contract-call? .medical-equipment-donation-tracker update-status u1 "in-transit" "Transport Hub A")
+
+;; Recall a donation (if not yet received)
+(contract-call? .medical-equipment-donation-tracker recall-donation u1)
+```
+

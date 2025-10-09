@@ -216,3 +216,15 @@
         )
     )
 )
+
+(define-public (recall-donation (donation-id uint))
+    (let ((donation (unwrap! (map-get? donations {donation-id: donation-id}) ERR-INVALID-DONATION)))
+        (asserts! (is-eq tx-sender (get donor donation)) ERR-NOT-AUTHORIZED)
+        (asserts! (not (is-eq (get status donation) "received")) ERR-INVALID-STATUS)
+        (map-set donations
+            {donation-id: donation-id}
+            (merge donation {status: "recalled"})
+        )
+        (ok true)
+    )
+)
