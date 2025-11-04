@@ -79,6 +79,10 @@ Testing completed:
 
 Empowers donors with the ability to withdraw their equipment donations prior to final receipt by the clinic. This feature introduces a `recall-donation` function that enables flexible donation management, allowing donors to adapt to changing circumstances while maintaining system integrity.
 
+## 🔄 New Feature: Donation Transfer
+
+Introduces a `transfer-donation` function that allows recipients to seamlessly redistribute received equipment to alternative clinics or recipients. This mechanism enhances resource allocation flexibility, enabling dynamic redistribution of medical equipment based on evolving healthcare needs and priorities.
+
 ### Updated Features
 
 - 📦 Tokenized equipment records
@@ -87,6 +91,7 @@ Empowers donors with the ability to withdraw their equipment donations prior to 
 - 📊 Public tracking dashboard
 - ✅ Verifier authorization system
 - 🔄 Donation recall system for donors
+- 🔄 Donation transfer mechanism for recipients
 
 ### Updated Contract Functions
 
@@ -99,6 +104,7 @@ Empowers donors with the ability to withdraw their equipment donations prior to 
 7. `verify-qr-code`: Verify equipment authenticity
 8. `record-condition-assessment`: Record equipment condition
 9. `recall-donation`: Allow donors to recall donations before receipt
+10. `transfer-donation`: Enable recipients to transfer received donations to new recipients
 
 ### Updated Usage Example
 
@@ -111,5 +117,8 @@ Empowers donors with the ability to withdraw their equipment donations prior to 
 
 ;; Recall a donation (if not yet received)
 (contract-call? .medical-equipment-donation-tracker recall-donation u1)
+
+;; Transfer donation to another recipient (after receipt)
+(contract-call? .medical-equipment-donation-tracker transfer-donation u1 'STNHKEPYEPJ8ET55ZZ0M5A34J0R3N5FM2CMMMAZ6)
 ```
 
