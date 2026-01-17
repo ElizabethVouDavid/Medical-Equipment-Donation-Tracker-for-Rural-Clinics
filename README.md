@@ -46,29 +46,7 @@ This smart contract ensures transparency and accountability in the medical equip
 - Admin-only functions for verifier management
 - Authorized verifier checks for status updates
 - Unique QR codes for each donation
-```
 
-Git commit message:
-```
-feat: Implement Medical Equipment Donation Tracker smart contract MVP
-```
-
-PR Title:
-```
-✨ Add Medical Equipment Donation Tracker Smart Contract
-```
-
-PR Description:
-```
-This PR implements the core Medical Equipment Donation Tracker smart contract with the following features:
-
-- Donation registration system
-- Status tracking with milestones
-- QR code verification
-- Authorized verifier management
-- Donation details lookup
-
-The implementation focuses on essential features for tracking medical equipment donations from donor to recipient, ensuring transparency and accountability throughout the process.
 
 Testing completed:
 - Contract deployment
@@ -83,6 +61,10 @@ Empowers donors with the ability to withdraw their equipment donations prior to 
 
 Introduces a `transfer-donation` function that allows recipients to seamlessly redistribute received equipment to alternative clinics or recipients. This mechanism enhances resource allocation flexibility, enabling dynamic redistribution of medical equipment based on evolving healthcare needs and priorities.
 
+## 🔍 New Feature: Recipient Donation Query
+
+Introduces a `get-recipient-donations` read-only function that allows recipients to retrieve a list of all donation IDs assigned to them. This feature enhances transparency and enables recipients to efficiently manage their received equipment, providing a symmetric counterpart to the existing donor query functionality.
+
 ### Updated Features
 
 - 📦 Tokenized equipment records
@@ -92,6 +74,7 @@ Introduces a `transfer-donation` function that allows recipients to seamlessly r
 - ✅ Verifier authorization system
 - 🔄 Donation recall system for donors
 - 🔄 Donation transfer mechanism for recipients
+- 🔍 Recipient donation query system
 
 ### Updated Contract Functions
 
@@ -105,6 +88,7 @@ Introduces a `transfer-donation` function that allows recipients to seamlessly r
 8. `record-condition-assessment`: Record equipment condition
 9. `recall-donation`: Allow donors to recall donations before receipt
 10. `transfer-donation`: Enable recipients to transfer received donations to new recipients
+11. `get-recipient-donations`: Retrieve all donations for a recipient
 
 ### Updated Usage Example
 
@@ -120,5 +104,8 @@ Introduces a `transfer-donation` function that allows recipients to seamlessly r
 
 ;; Transfer donation to another recipient (after receipt)
 (contract-call? .medical-equipment-donation-tracker transfer-donation u1 'STNHKEPYEPJ8ET55ZZ0M5A34J0R3N5FM2CMMMAZ6)
+
+;; Get donations for a recipient
+(contract-call? .medical-equipment-donation-tracker get-recipient-donations 'STNHKEPYEPJ8ET55ZZ0M5A34J0R3N5FM2CMMMAZ6)
 ```
 

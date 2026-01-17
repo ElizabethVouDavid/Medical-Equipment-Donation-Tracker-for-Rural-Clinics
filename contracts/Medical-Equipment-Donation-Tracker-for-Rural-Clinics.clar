@@ -217,6 +217,27 @@
     )
 )
 
+(define-read-only (get-recipient-donations (recipient principal))
+    (let ((current-counter (var-get donation-counter)))
+        (get donations (fold collect-recipient-donation
+            (list u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20)
+            {donations: (list u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0 u0), index: u0, recipient: recipient, counter: current-counter}
+        ))
+    )
+)
+
+(define-private (collect-recipient-donation (donation-id uint) (acc {donations: (list 20 uint), index: uint, recipient: principal, counter: uint}))
+    (let ((donation (map-get? donations {donation-id: donation-id})))
+        (match donation
+            donation-data
+            (if (and (is-eq (get recipient donation-data) (get recipient acc)) (< (get index acc) u20))
+                {donations: (unwrap-panic (replace-at? (get donations acc) (get index acc) donation-id)), index: (+ (get index acc) u1), recipient: (get recipient acc), counter: (get counter acc)}
+                acc)
+            acc
+        )
+    )
+)
+
 (define-public (recall-donation (donation-id uint))
      (let ((donation (unwrap! (map-get? donations {donation-id: donation-id}) ERR-INVALID-DONATION)))
          (asserts! (is-eq tx-sender (get donor donation)) ERR-NOT-AUTHORIZED)
